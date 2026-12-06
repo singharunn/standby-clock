@@ -6,7 +6,7 @@ type View = 0 | 1 | 2 | 3;
 type Theme = 'white' | 'amber' | 'blue' | 'coral' | 'mint' | 'red';
 type Prefs = { use24Hour: boolean; showSeconds: boolean; nightMode: boolean; theme: Theme; city: string; chime: boolean };
 type Weather = { temp: number; condition: string; high: number; low: number; city: string };
-const DEFAULT: Prefs = { use24Hour: false, showSeconds: true, nightMode: false, theme: 'white', city: '', chime: false };
+const DEFAULT: Prefs = { use24Hour: false, showSeconds: true, nightMode: false, theme: 'white', city: '' };
 const THEMES: { id: Theme; label: string; color: string }[] = [
   { id: 'white', label: 'Classic White', color: '#f5f5f7' }, { id: 'amber', label: 'Warm Amber', color: '#ffbd66' },
   { id: 'blue', label: 'Electric Blue', color: '#69aaff' }, { id: 'coral', label: 'Coral Pink', color: '#ff8296' },
@@ -196,7 +196,6 @@ export default function StandByPage() {
       <label className="setting-label" htmlFor="city">Weather location</label><input id="city" className="city-input" value={prefs.city} onChange={(e) => update({ city: e.target.value })} placeholder="Use current location" /><p className="setting-help">Leave blank to use the location forecast when available.</p>
       <div className="setting-row"><div><strong>24-hour time</strong><small>Use a 24-hour clock</small></div><button className={'switch' + (prefs.use24Hour ? ' on' : '')} onClick={() => update({ use24Hour: !prefs.use24Hour })}><span /></button></div>
       <div className="setting-row"><div><strong>Show seconds</strong><small>Display seconds on digital faces</small></div><button className={'switch' + (prefs.showSeconds ? ' on' : '')} onClick={() => update({ showSeconds: !prefs.showSeconds })}><span /></button></div>
-      <div className="setting-row"><div><strong>Hourly chime</strong><small>Optional; off by default</small></div><button className={'switch' + (prefs.chime ? ' on' : '')} onClick={() => update({ chime: !prefs.chime })}><span /></button></div>
       <label className="setting-label">Accent color</label><div className="theme-swatches">{THEMES.map((t) => <button key={t.id} title={t.label} aria-label={t.label} className={prefs.theme === t.id ? 'chosen' : ''} style={{ background: t.color }} onClick={() => update({ theme: t.id })} />)}</div>
       <div className="settings-foot"><span>{wakeSupported ? 'Display will stay awake' : 'Wake Lock unavailable in this browser'}</span><span>Made for the nightstand</span></div>
     </aside></div>}
