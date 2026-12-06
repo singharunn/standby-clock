@@ -1,6 +1,6 @@
 'use client';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown, ChevronRight, CloudSun, Focus, Maximize, Minimize, Moon, Palette, Pause, Play, Settings2, Sun, Timer, Waves, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, CloudSun, Focus, Maximize, Minimize, Moon, Palette, Pause, Play, Settings2, Timer, Waves, X } from 'lucide-react';
 
 type View = 0 | 1 | 2 | 3;
 type Theme = 'white' | 'amber' | 'blue' | 'coral' | 'mint' | 'red';
