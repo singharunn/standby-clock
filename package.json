@@ -21,19 +21,5 @@
     "postcss": "8.4.24",
     "tailwindcss": "^3.4.1",
     "typescript": "5.4.2"
-  },
-  "description": "iOS StandBy Mode inspired web app with modular widget hub, built with Next.js App Router and TypeScript.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/lakshyakurup/standby-clock.git"
-  },
-  "keywords": [
-    "standby",
-    "ios-standby",
-    "nextjs",
-    "typescript",
-    "tailwindcss",
-    "dashboard",
-    "widgets"
-  ]
+  }
 }
