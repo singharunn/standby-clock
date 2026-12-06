@@ -1,16 +1,15 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'StandBy Clock',
-  description: 'iOS StandBy Mode inspired clock web app',
+  title: 'StandBy',
+  description: 'A quiet, full-screen bedside clock inspired by iOS StandBy.',
+  applicationName: 'StandBy',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="oled-bg min-h-screen w-screen overflow-hidden">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
