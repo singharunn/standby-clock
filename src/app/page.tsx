@@ -17,10 +17,15 @@ function cityTime(zone: string, date: Date, use24: boolean) {
   return new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', minute: '2-digit', ...(use24 ? { hour12: false } : {}) }).format(date);
 }
 function cityOffset(zone: string, date: Date) {
-  const part = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset', hour: '2-digit' }).formatToParts(date).find((p) => p.type === 'timeZoneName')?.value || 'GMT';
-  const match = part.match(/GMT([+-])(\d{2}):?(\d{2})?/);
-  if (!match) return '+0HRS';
-  const hours = (Number(match[2]) + Number(match[3] || 0) / 60) * (match[1] === '-' ? -1 : 1);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(date);
+  const value = (type: string) => Number(parts.find((part) => part.type === type)?.value || 0);
+  const cityAsUtc = Date.UTC(value('year'), value('month') - 1, value('day'), value('hour'), value('minute'));
+  const cityOffsetMinutes = Math.round((cityAsUtc - date.getTime()) / 60000);
+  const localOffsetMinutes = -date.getTimezoneOffset();
+  const hours = Math.round(((cityOffsetMinutes - localOffsetMinutes) / 60) * 2) / 2;
   return (hours > 0 ? '+' : '') + hours + 'HRS';
 }
 function AnalogClock({ date }: { date: Date }) {
@@ -99,6 +104,14 @@ export default function StandByPage() {
     const id = window.setInterval(() => setRemaining((n) => { if (n <= 1) { setRunning(false); return 1500; } return n - 1; }), 1000);
     return () => window.clearInterval(id);
   }, [running]);
+  useEffect(() => {
+    if (prefs.city.trim()) return;
+    let cancelled = false;
+    fetch('/api/time').then((response) => response.ok ? response.json() : null).then((payload) => {
+      if (!cancelled && payload?.geo?.city) setWeather((old) => ({ ...old, city: payload.geo.city }));
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [prefs.city]);
   useEffect(() => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(async (pos) => {
